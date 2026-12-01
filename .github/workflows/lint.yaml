@@ -15,10 +15,10 @@ jobs:
           setup-tools: |
             helm
             kubeconform
-          helm: '3.15.1'
+          helm: '3.18.0'
           kubeconform: '0.7.0'
 
       - run: helm lint .
       - run: helm template . -f values.yaml | kubeconform -summary
-      - run: helm plugin install https://github.com/helm-unittest/helm-unittest --version 1.0.2 || true
+      - run: helm plugin install https://github.com/helm-unittest/helm-unittest --version 1.3.0
       - run: helm unittest .
