@@ -2,6 +2,8 @@
 
 This is the changelog for the helm chart only. For the full enterprise release changelog please see [here](https://github.com/cobrowseio/cobrowse-enterprise-helm/releases)
 
+### [2.16.13](#) (2026-12-10)
+
 ### [2.16.12](#) (2026-12-04)
 
 ### [2.16.11](#) (2026-11-30)
