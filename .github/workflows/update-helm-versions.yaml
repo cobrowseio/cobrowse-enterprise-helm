@@ -19,22 +19,25 @@ jobs:
       version: ${{ steps.version.outputs.version }}
   dispatch-aws-helm-update:
     needs: [helm-version]
+    permissions:
+      id-token: write   # Required to authenticate as the bot app through workload federation
     uses: ./.github/workflows/dispatch-update-helm-version.yaml
     with:
       repo: cobrowse-enterprise-awseks
       version: ${{ needs.helm-version.outputs.version }}
-    secrets: inherit
   dispatch-azure-helm-update:
     needs: [helm-version]
+    permissions:
+      id-token: write   # Required to authenticate as the bot app through workload federation
     uses: ./.github/workflows/dispatch-update-helm-version.yaml
     with:
       repo: cobrowse-enterprise-azure
       version: ${{ needs.helm-version.outputs.version }}
-    secrets: inherit
   dispatch-gcp-helm-update:
     needs: [helm-version]
+    permissions:
+      id-token: write   # Required to authenticate as the bot app through workload federation
     uses: ./.github/workflows/dispatch-update-helm-version.yaml
     with:
       repo: cobrowse-enterprise-gcp
       version: ${{ needs.helm-version.outputs.version }}
-    secrets: inherit
