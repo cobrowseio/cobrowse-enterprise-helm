@@ -48,6 +48,14 @@ jobs:
           gh auth setup-git
           gh auth status
 
+      - name: Validate inputs
+        env:
+          COMPONENT: ${{ inputs.component }}
+          COMPONENT_VERSION: ${{ inputs.component_version }}
+        run: |
+          [[ "$COMPONENT" =~ ^[a-z][a-z0-9-]*$ ]] || { echo "::error::Invalid component '$COMPONENT'"; exit 1; }
+          [[ "$COMPONENT_VERSION" =~ ^[0-9]+(\.[0-9]+)*$ ]] || { echo "::error::Invalid component version '$COMPONENT_VERSION'"; exit 1; }
+
       - name: Resolve deployment file
         run: echo 'DEPLOYMENT_FILE_PATH="templates/${{ inputs.component }}-${{ inputs.component == 'sockets' && 'statefulset' || 'deployment' }}.yaml"' >> $GITHUB_ENV
 
